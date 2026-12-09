@@ -838,104 +838,74 @@
 
     <!-- ==================== MODAL TRANSAKSI & E-TIKET ==================== -->
     <div id="eticket-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-[#0F172A] text-white rounded-[28px] max-w-md w-full p-6 sm:p-7 shadow-2xl animate-fade-up my-auto border border-slate-800 space-y-5">
-            <div class="flex items-start justify-between gap-3">
-                <div class="space-y-1">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 block">NOTA TRANSAKSI PESANAN</span>
-                    <h3 id="eticket-visitor-name" class="font-extrabold text-xl sm:text-2xl text-white tracking-tight">sapidermen</h3>
-                </div>
-                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold shrink-0">Weekday</span>
-            </div>
-
-            <div class="h-px bg-slate-800 w-full"></div>
-
-            <div class="space-y-3 text-xs sm:text-sm pt-1">
-                <div class="flex items-center justify-between">
-                    <span class="text-slate-400">Tanggal &amp; Sesi:</span>
-                    <span id="eticket-date-session" class="font-semibold text-white">2026-11-23 (Sesi)</span>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span id="eticket-adult-label" class="text-slate-400">Tiket Dewasa (2 org):</span>
-                    <span id="eticket-adult-price" class="font-mono font-semibold text-white">Rp 20.000</span>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span id="eticket-child-label" class="text-slate-400">Tiket Anak (0 org):</span>
-                    <span id="eticket-child-price" class="font-mono font-semibold text-white">Rp 0</span>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span class="text-slate-400">Paket Add-on Fasilitas:</span>
-                    <span id="eticket-addon-price" class="font-mono font-semibold text-white">Rp 0</span>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span class="text-slate-400">Parkir Kendaraan:</span>
-                    <span class="font-mono font-semibold text-white">Rp 3.000</span>
+        <div class="nota-card max-w-md w-full my-auto animate-fade-up">
+            <div class="nota-head">
+                <button type="button" onclick="closeEticketModal()" class="nota-close" aria-label="Tutup"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                <div class="nota-badge"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Pembayaran Lunas</span></div>
+                <p class="nota-kicker">Nota E-Tiket Wisata Kendal</p>
+                <h3 id="eticket-dest-name" class="nota-dest"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>-</span></h3>
+                <div class="nota-code-wrap">
+                    <span id="eticket-code" class="nota-code">KDL-2026-0000</span>
+                    <button type="button" onclick="copyEticketCode()" class="nota-copy" aria-label="Salin kode"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Salin</span></button>
                 </div>
             </div>
-
-            <div class="h-px bg-slate-800 w-full"></div>
-
-            <div class="space-y-1">
-                <span class="text-[11px] uppercase font-bold text-slate-400 block tracking-wider">TOTAL PEMBAYARAN</span>
-                <span id="eticket-total-price" class="font-mono font-extrabold text-2xl sm:text-3xl text-emerald-400 block">Rp 23.000</span>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-[#1E293B] border border-slate-800 space-y-1 text-xs">
-                <span class="font-bold text-emerald-400 block">💬 Layanan Konfirmasi Loket WA:</span>
-                <span class="text-slate-300">WhatsApp Resmi Loket Kendal: <strong class="text-white font-mono">0895411366802</strong></span>
-            </div>
-
-            <div class="hidden">
-                <canvas id="eticket-qr-canvas" width="144" height="144"></canvas>
-            </div>
-
-            <div class="space-y-2.5 pt-1">
-                <button type="button" onclick="sendConfirmationToAdminWa()" class="w-full py-3.5 px-4 rounded-2xl bg-[#059669] hover:bg-[#047857] active:scale-[0.99] text-white font-bold text-xs sm:text-sm shadow-sm transition touch-manipulation cursor-pointer">
-                    💬 Kirim Konfirmasi ke WA Loket (0895411366802)
-                </button>
-                <div class="grid grid-cols-2 gap-2.5">
-                    <button type="button" onclick="saveTicketToVisitorWa()" class="w-full py-3 px-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 font-bold text-xs transition cursor-pointer">
-                        📲 Simpan ke WA Saya
-                    </button>
-                    <button type="button" onclick="printEticketPdf()" class="w-full py-3 px-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-xs transition cursor-pointer">
-                        🖨️ Cetak PDF
-                    </button>
+            <div class="ticket-perforation"><span class="ticket-notch left"></span><span class="ticket-notch right"></span></div>
+            <div class="nota-body">
+                <div class="nota-qr">
+                    <div class="nota-qr-frame"><canvas id="eticket-qr-canvas" width="144" height="144"></canvas></div>
+                    <p><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg> Tunjukkan QR ini di loket masuk</p>
                 </div>
-                <button type="button" onclick="closeEticketModal()" class="w-full py-3.5 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs sm:text-sm transition cursor-pointer">
-                    Selesai
-                </button>
+                <div class="nota-rows">
+                    <div class="nota-row"><span class="nota-ic"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="nota-label"><span>Nama Pemesan</span></span><span id="eticket-visitor-name" class="nota-val">-</span></div>
+                    <div class="nota-row"><span class="nota-ic"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="nota-label"><span>Tanggal &amp; Sesi</span></span><span id="eticket-date-session" class="nota-val">-</span></div>
+                    <div class="nota-row"><span class="nota-ic"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><span class="nota-label"><span>Metode Bayar</span></span><span id="eticket-method" class="nota-val">-</span></div>
+                    <div class="nota-row"><span class="nota-ic"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></span><span class="nota-label"><span id="eticket-adult-label">Tiket Dewasa</span></span><span id="eticket-adult-price" class="nota-val">Rp 0</span></div>
+                    <div class="nota-row"><span class="nota-ic"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M8 22v-7l-2-3 6-2 6 2-2 3v7"/></svg></span><span class="nota-label"><span id="eticket-child-label">Tiket Anak</span></span><span id="eticket-child-price" class="nota-val">Rp 0</span></div>
+                    <div class="nota-row"><span class="nota-ic"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 4-7M19 11l-4-7M2 11h20l-1.5 8.5A2 2 0 0 1 18.5 21h-13a2 2 0 0 1-2-1.5Z"/></svg></span><span class="nota-label"><span>Paket Add-on</span></span><span id="eticket-addon-price" class="nota-val">Rp 0</span></div>
+                    <div class="nota-row"><span class="nota-ic"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 6v4H3Z"/><circle cx="7.5" cy="13.5" r=".5"/><circle cx="16.5" cy="13.5" r=".5"/></svg></span><span class="nota-label"><span>Parkir Kendaraan</span></span><span id="eticket-parking" class="nota-val">Rp 3.000</span></div>
+                </div>
+                <div class="nota-total">
+                    <span>Total Pembayaran</span>
+                    <span id="eticket-total-price">Rp 0</span>
+                </div>
+                <div class="nota-wa"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2Z"/></svg><div><b>Konfirmasi Loket via WhatsApp</b><span>0895411366802</span></div></div>
+                <div class="space-y-2.5">
+                    <button type="button" onclick="sendConfirmationToAdminWa()" class="nota-btn primary"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2Z"/></svg><span>Kirim Konfirmasi ke WA Loket</span></button>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="saveTicketToVisitorWa()" class="nota-btn"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Simpan ke WA Saya</span></button>
+                        <button type="button" onclick="printEticketPdf()" class="nota-btn"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg><span>Cetak PDF</span></button>
+                    </div>
+                    <button type="button" onclick="closeEticketModal()" class="nota-btn ghost"><span>Selesai</span></button>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- ==================== LEMBAR KHUSUS CETAK PDF (@media print) ==================== -->
     <div id="printable-eticket-sheet" class="hidden">
-        <div style="max-width: 480px; margin: 0 auto; border: 2px solid #0f172a; border-radius: 20px; padding: 24px; font-family: 'Plus Jakarta Sans', sans-serif; color: #0f172a;">
-            <div style="text-align: center; border-bottom: 1px dashed #cbd5e1; padding-bottom: 16px; margin-bottom: 16px;">
-                <p style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #059669; text-transform: uppercase; margin: 0;">E-Tiket Resmi Wisata Kabupaten Kendal</p>
-                <h2 id="print-dest-name" style="font-size: 20px; font-weight: 800; margin: 6px 0 0 0;">Air Terjun Curug Sewu</h2>
+        <div class="pr-sheet">
+            <div class="pr-head">
+                <div class="pr-brand"><svg class="pr-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Wisata Kendal</b><span>E-Tiket Resmi Kabupaten Kendal</span></div></div>
+                <div class="pr-stamp">LUNAS</div>
             </div>
-
-            <div style="text-align: center; margin-bottom: 18px;">
-                <img id="print-qr-img" src="" alt="QR E-Tiket" style="width: 150px; height: 150px; margin: 0 auto; border: 1px solid #cbd5e1; border-radius: 14px; padding: 8px;">
-                <p id="print-booking-code" style="font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 800; letter-spacing: 0.12em; margin: 8px 0 2px 0;">KDL-2026-1226</p>
-                <p style="font-size: 11px; color: #64748b; margin: 0;">Pindai QR code ini di gerbang masuk lokasi wisata.</p>
+            <h2 id="print-dest-name" class="pr-dest">-</h2>
+            <div class="pr-perf"></div>
+            <div class="pr-qr">
+                <img id="print-qr-img" src="" alt="QR E-Tiket">
+                <p id="print-booking-code" class="pr-code">-</p>
+                <p class="pr-hint">Pindai QR code ini di gerbang masuk lokasi wisata.</p>
             </div>
-
-            <table style="width: 100%; font-size: 13px; border-collapse: collapse; margin-bottom: 16px;">
-                <tr><td style="padding: 5px 0; color: #64748b;">Nama Pemesan</td><td id="print-visitor-name" style="padding: 5px 0; font-weight: 700; text-align: right;">-</td></tr>
-                <tr><td style="padding: 5px 0; color: #64748b;">No. WhatsApp</td><td id="print-visitor-phone" style="padding: 5px 0; font-weight: 700; text-align: right;">-</td></tr>
-                <tr><td style="padding: 5px 0; color: #64748b;">Tanggal Kunjungan</td><td id="print-visit-date" style="padding: 5px 0; font-weight: 700; text-align: right;">-</td></tr>
-                <tr><td style="padding: 5px 0; color: #64748b;">Sesi Kedatangan</td><td id="print-visit-session" style="padding: 5px 0; font-weight: 700; text-align: right;">-</td></tr>
-                <tr><td style="padding: 5px 0; color: #64748b;">Rincian Tiket</td><td id="print-ticket-qty" style="padding: 5px 0; font-weight: 700; text-align: right;">-</td></tr>
-                <tr><td style="padding: 5px 0; color: #64748b;">Layanan Tambahan</td><td id="print-addons" style="padding: 5px 0; font-weight: 700; text-align: right;">-</td></tr>
-                <tr><td style="padding: 5px 0; color: #64748b;">Metode Pembayaran</td><td id="print-pay-method" style="padding: 5px 0; font-weight: 700; text-align: right;">-</td></tr>
-                <tr style="border-top: 1px solid #cbd5e1;"><td style="padding: 8px 0 0 0; font-weight: 800;">Total Pembayaran</td><td id="print-total-paid" style="padding: 8px 0 0 0; font-weight: 800; font-size: 16px; color: #059669; text-align: right;">-</td></tr>
+            <table class="pr-table">
+                <tr><td class="pr-l"><svg class="pr-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Nama Pemesan</td><td id="print-visitor-name" class="pr-v">-</td></tr>
+                <tr><td class="pr-l"><svg class="pr-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>No. WhatsApp</td><td id="print-visitor-phone" class="pr-v">-</td></tr>
+                <tr><td class="pr-l"><svg class="pr-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Tanggal Kunjungan</td><td id="print-visit-date" class="pr-v">-</td></tr>
+                <tr><td class="pr-l"><svg class="pr-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Sesi Kedatangan</td><td id="print-visit-session" class="pr-v">-</td></tr>
+                <tr><td class="pr-l"><svg class="pr-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>Rincian Tiket</td><td id="print-ticket-qty" class="pr-v">-</td></tr>
+                <tr><td class="pr-l"><svg class="pr-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 4-7M19 11l-4-7M2 11h20l-1.5 8.5A2 2 0 0 1 18.5 21h-13a2 2 0 0 1-2-1.5Z"/></svg>Layanan Tambahan</td><td id="print-addons" class="pr-v">-</td></tr>
+                <tr><td class="pr-l"><svg class="pr-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Metode Pembayaran</td><td id="print-pay-method" class="pr-v">-</td></tr>
+                <tr class="pr-total"><td>Total Pembayaran</td><td id="print-total-paid">-</td></tr>
             </table>
-
-            <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 12px; text-align: center; font-size: 11px; color: #065f46;">
-                <strong>LAYANAN KONFIRMASI WHATSAPP RESMI: 0895411366802</strong><br>
-                Simpan E-Tiket PDF ini sebagai bukti sah masuk kawasan wisata Kabupaten Kendal.
-            </div>
+            <div class="pr-foot"><svg class="pr-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2Z"/></svg><div><b>Layanan Konfirmasi WhatsApp Resmi: 0895411366802</b><br>Simpan E-Tiket ini sebagai bukti sah masuk kawasan wisata Kabupaten Kendal.</div></div>
         </div>
     </div>
 
@@ -1405,6 +1375,44 @@
             return 'Rp ' + (Number(num) || 0).toLocaleString('id-ID');
         }
 
+
+        const paySleep = ms => new Promise(r => setTimeout(r, ms));
+        async function runPaymentProcessing(method) {
+            const btn = document.getElementById('submit-booking-btn');
+            if (btn) { btn.disabled = true; btn.innerHTML = '<span class="pay-spinner"></span><span>Memproses...</span>'; }
+            const isCash = method === 'Tunai di Loket';
+            const steps = [
+                isCash ? 'Mengunci kuota tiket' : `Menghubungkan ke ${method}`,
+                isCash ? 'Menyiapkan kode booking' : 'Memverifikasi pembayaran',
+                'Menerbitkan E-Tiket'
+            ];
+            const ov = document.createElement('div');
+            ov.className = 'pay-overlay';
+            ov.innerHTML = `<div class="pay-card"><div class="pay-icon"><span class="pay-spinner big"></span></div>
+                <h3 class="pay-title">Memproses Pembayaran</h3>
+                <ul class="pay-steps">${steps.map(t => `<li><span class="dot"></span>${t}</li>`).join('')}</ul>
+                <div class="pay-bar"><div></div></div></div>`;
+            document.body.appendChild(ov);
+            requestAnimationFrame(() => ov.classList.add('show'));
+            const lis = ov.querySelectorAll('li'), bar = ov.querySelector('.pay-bar div');
+            for (let i = 0; i < lis.length; i++) {
+                lis[i].classList.add('active');
+                bar.style.width = `${((i + 1) / lis.length) * 100}%`;
+                await paySleep(1200);
+                lis[i].classList.replace('active', 'done');
+            }
+            ov.querySelector('.pay-icon').innerHTML = '<svg viewBox="0 0 24 24" class="pay-check"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+            ov.querySelector('.pay-title').textContent = 'Pembayaran Berhasil';
+            await paySleep(900);
+            ov.classList.remove('show');
+            await paySleep(350);
+            ov.remove();
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!('IntersectionObserver' in window)) return;
+            const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.05 });
+            document.querySelectorAll('section').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+        });
         function showToast(message) {
             const container = document.getElementById('toast-container');
             if (!container) return;
@@ -2225,6 +2233,14 @@
             const random4Digits = Math.floor(1000 + Math.random() * 9000);
             const code = `KDL-2026-${random4Digits}`;
 
+
+            if (window.__payBusy) return;
+            window.__payBusy = true;
+            try { await runPaymentProcessing(rawMethod === 'Virtual Account' ? selectedVaBank : rawMethod); }
+            catch (e) { window.__payBusy = false; updateBookingCalculation(); showToast('Pembayaran gagal, silakan coba lagi.'); return; }
+            window.__payBusy = false;
+            updateBookingCalculation();
+
             const ticketObj = {
                 code,
                 destId,
@@ -2330,6 +2346,7 @@
 
         function openEticketModal(ticketObj) {
             currentGeneratedTicket = ticketObj;
+            drawScannableQRCode(ticketObj.code || '');
             const d = destinationsData[ticketObj.destId];
             const adultUnit = d ? (Number(d.price) || 10000) : 10000;
             const childUnit = Math.round(adultUnit * 0.5);
@@ -2345,10 +2362,13 @@
             document.getElementById('eticket-visitor-name').textContent = ticketObj.nama || 'Wisatawan';
             document.getElementById('eticket-date-session').textContent = `${ticketObj.tanggal || '-'} (${ticketObj.session || 'Sesi'})`;
             
-            document.getElementById('eticket-adult-label').textContent = `Tiket Dewasa (${adultQty} org):`;
+            document.querySelector('#eticket-dest-name span').textContent = ticketObj.destName || '-';
+            document.getElementById('eticket-code').textContent = ticketObj.code || '-';
+            document.getElementById('eticket-method').textContent = ticketObj.metode || '-';
+            document.getElementById('eticket-adult-label').textContent = `Tiket Dewasa (${adultQty} org)`;
             document.getElementById('eticket-adult-price').textContent = formatRupiah(adultPriceVal);
             
-            document.getElementById('eticket-child-label').textContent = `Tiket Anak (${childQty} org):`;
+            document.getElementById('eticket-child-label').textContent = `Tiket Anak (${childQty} org)`;
             document.getElementById('eticket-child-price').textContent = formatRupiah(childPriceVal);
             
             document.getElementById('eticket-addon-price').textContent = formatRupiah(addonPriceVal);
@@ -2359,6 +2379,10 @@
             modal.classList.add('flex');
         }
 
+        function copyEticketCode() {
+            const c = document.getElementById('eticket-code').textContent;
+            (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(() => showToast('Kode booking disalin')).catch(() => showToast(c));
+        }
         function closeEticketModal() {
             const modal = document.getElementById('eticket-modal');
             modal.classList.add('hidden');
@@ -2469,12 +2493,12 @@
                     container.innerHTML = myList.map(b => `
                         <div class="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-900/[0.08] flex items-center justify-between gap-3">
                             <div class="space-y-0.5">
-                                <span class="font-mono font-bold text-xs text-emerald-700">${b.code}</span>
+                                <span class="font-mono font-bold text-xs text-emerald-700 inline-flex items-center gap-1"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>${b.code}</span>
                                 <h4 class="font-bold text-sm text-[#0F172A]">${b.destName}</h4>
-                                <p class="text-xs text-slate-500">${b.tanggal} • ${b.totalPax || b.qty || 1} Tiket • ${formatRupiah(b.total)}</p>
+                                <p class="text-xs text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1"><span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>${b.tanggal}</span><span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>${b.totalPax || b.qty || 1} orang</span><span class="font-semibold text-slate-700">${formatRupiah(b.total)}</span></p>
                             </div>
-                            <button type="button" onclick="openEticketByCode('${b.code}')" class="px-3.5 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs shrink-0 transition cursor-pointer">
-                                Buka Nota
+                            <button type="button" onclick="openEticketByCode('${b.code}')" class="px-3.5 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs shrink-0 transition cursor-pointer inline-flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>Buka Nota
                             </button>
                         </div>
                     `).join('');
