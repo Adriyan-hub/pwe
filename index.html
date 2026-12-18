@@ -42,7 +42,7 @@
             <div class="flex items-center gap-2">
                 <button type="button" onclick="openAdminDashboard('cloud')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-500 active:scale-95 transition text-xs font-semibold touch-manipulation cursor-pointer shadow-2xs">
                     <svg class="w-3.5 h-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-                    <span class="pointer-events-none">Cloud &amp; QRIS</span>
+                    <span class="pointer-events-none">QRIS</span>
                 </button>
                 <button type="button" onclick="openAdminDashboard('destinations')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 text-white hover:bg-white/20 active:scale-95 transition text-xs font-semibold touch-manipulation cursor-pointer">
                     <svg class="w-3.5 h-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
@@ -968,7 +968,7 @@
             <div class="bg-[#0F172A] text-white px-6 py-4.5 flex items-center justify-between shrink-0">
                 <div>
                     <h3 class="font-bold text-lg">Dashboard Administrator Kendal</h3>
-                    <p class="text-xs text-slate-400">Kelola destinasi, kapasitas harian, data tiket pengunjung, dan Cloud Sync / QRIS</p>
+                    <p class="text-xs text-slate-400">Kelola destinasi, kapasitas harian, data tiket pengunjung, dan QRIS</p>
                 </div>
                 <button type="button" onclick="closeAdminDashboard()" aria-label="Tutup Dashboard Admin" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-bold cursor-pointer">
                     <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -987,7 +987,7 @@
                 </button>
                 <button type="button" onclick="switchAdminTab('cloud')" id="admin-tab-btn-cloud" class="px-3.5 py-2 rounded-xl text-slate-600 hover:bg-white/60 inline-flex items-center gap-1.5 touch-manipulation cursor-pointer">
                     <svg class="w-3.5 h-3.5 text-emerald-600 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-                    <span class="pointer-events-none">Cloud Sync &amp; Ganti QRIS</span>
+                    <span class="pointer-events-none">Ganti QRIS</span>
                 </button>
             </div>
 
@@ -1121,7 +1121,7 @@
                     <div class="flex flex-col sm:flex-row gap-2 justify-between">
                         <input type="text" id="admin-ticket-search" oninput="renderAdminTicketsList()" placeholder="Cari kode booking, nama pemesan, atau destinasi..." class="flex-1 bg-[#F8FAFC] border border-slate-300 rounded-xl px-3.5 py-2 text-xs">
                         <div class="flex gap-2">
-                            <button type="button" onclick="syncAllPublicDataFromFirebase(true)" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs cursor-pointer">Refresh Data</button>
+                            <button type="button" onclick="refreshLocalPublicData(true)" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs cursor-pointer">Refresh Data</button>
                             <button type="button" onclick="promptDeleteAllAdminTickets()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs cursor-pointer">🗑️ Hapus Semua</button>
                         </div>
                     </div>
@@ -1129,21 +1129,12 @@
                     <div id="admin-tickets-list" class="space-y-2.5 text-xs"></div>
                 </div>
 
-                <!-- TAB 3: CLOUD SYNC & GANTI QRIS -->
+                <!-- TAB 3: GANTI QRIS -->
                 <div id="admin-pane-cloud" class="hidden space-y-5">
-                    <div class="bg-sky-50/80 border border-sky-200 p-4 rounded-2xl space-y-3 text-xs text-sky-950">
-                        <h4 class="font-bold text-sm text-sky-900">1. Firebase Realtime Database Sync</h4>
-                        <p>Database publik untuk menyinkronkan kuota harian, pesanan tiket, ulasan, dan QRIS ke semua perangkat pengunjung secara otomatis.</p>
-                        <input type="text" id="cfg-firebase-url" value="https://adriyan-hub-default-rtdb.firebaseio.com" class="w-full bg-white border border-sky-300 rounded-xl px-3.5 py-2.5 font-mono text-xs">
-                        <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="saveCloudConfig()" class="px-4 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs shadow-2xs cursor-pointer">Simpan URL Firebase</button>
-                            <button type="button" onclick="publishAllPublicData()" class="px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-xs shadow-2xs cursor-pointer">Sinkronkan Semua Data Sekarang</button>
-                        </div>
-                    </div>
 
                     <div class="bg-amber-50/80 border border-amber-200 p-4 rounded-2xl space-y-3 text-xs text-amber-950">
                         <div class="flex items-center justify-between gap-2">
-                            <h4 class="font-bold text-sm text-amber-900">2. Ganti Gambar QRIS / QR Code E-Tiket</h4>
+                            <h4 class="font-bold text-sm text-amber-900">1. Ganti Gambar QRIS / QR Code E-Tiket</h4>
                             <span id="admin-qr-status-pill" class="px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-900 font-bold text-[10px]">QR Otomatis Default</span>
                         </div>
                         <p>Unggah foto QRIS atau tempelkan link gambar QR kustom agar menggantikan QR bawaan pada modal E-Tiket pengunjung.</p>
@@ -1181,7 +1172,6 @@
 
     <!-- ==================== JAVASCRIPT UTAMA ==================== -->
     <script>
-        const DEFAULT_FIREBASE_URL = "https://adriyan-hub-default-rtdb.firebaseio.com";
         const OFFICIAL_LOKET_WA = "62895411366802";
         const ADMIN_USER = "admin";
         const ADMIN_PASS = "kendal2026";
@@ -1432,10 +1422,6 @@
             if (menu) menu.classList.toggle('hidden');
         }
 
-        function getFirebaseBaseUrl() {
-            const saved = (localStorage.getItem('kendal_firebase_url_v1') || DEFAULT_FIREBASE_URL).trim();
-            return saved.replace(/\/+$/, '');
-        }
 
         function loadFavoriteDestinations() {
             try {
@@ -1520,35 +1506,13 @@
                 }
             } catch (e) {}
 
-            const fbUrl = getFirebaseBaseUrl();
-            if (fbUrl) {
-                try {
-                    const res = await fetch(`${fbUrl}/destinations.json?t=${Date.now()}`);
-                    if (res.ok) {
-                        const remoteDest = await res.json();
-                        if (remoteDest && typeof remoteDest === 'object' && Object.keys(remoteDest).length > 0) {
-                            Object.keys(remoteDest).forEach(k => {
-                                const item = remoteDest[k];
-                                if (typeof item.price !== 'number') {
-                                    item.price = Number(item.priceWeekday) || 10000;
-                                }
-                                if (typeof item.baseRating !== 'number') item.baseRating = 0;
-                                if (typeof item.baseReviewCount !== 'number') item.baseReviewCount = 0;
-                            });
-                            destinationsData = remoteDest;
-                            localStorage.setItem('kendal_destinations_v2', JSON.stringify(destinationsData));
-                        }
-                    }
-                } catch (e) {}
-            }
 
             populateDestinationSelects();
             renderDestinationsGrid();
             updateBookingCalculation();
         }
 
-        async function syncAllPublicDataFromFirebase(notify = false) {
-            const fbUrl = getFirebaseBaseUrl();
+        async function refreshLocalPublicData(notify = false) {
 
             try {
                 const localB = JSON.parse(localStorage.getItem('kendal_global_bookings_v2') || '[]');
@@ -1560,47 +1524,6 @@
                 if (Array.isArray(localR)) globalReviews = localR;
             } catch (e) {}
 
-            if (fbUrl) {
-                try {
-                    const [resBookings, resReviews, resSettings] = await Promise.all([
-                        fetch(`${fbUrl}/bookings.json?t=${Date.now()}`),
-                        fetch(`${fbUrl}/reviews.json?t=${Date.now()}`),
-                        fetch(`${fbUrl}/settings.json?t=${Date.now()}`)
-                    ]);
-
-                    if (resBookings.ok) {
-                        const bData = await resBookings.json();
-                        if (bData && typeof bData === 'object') {
-                            globalBookings = Object.values(bData).filter(Boolean).sort((a, b) =>
-                                (b.createdAt || '').localeCompare(a.createdAt || '')
-                            );
-                        } else if (bData === null) {
-                            globalBookings = [];
-                        }
-                        localStorage.setItem('kendal_global_bookings_v2', JSON.stringify(globalBookings));
-                    }
-
-                    if (resReviews.ok) {
-                        const rData = await resReviews.json();
-                        if (rData && typeof rData === 'object') {
-                            const map = new Map();
-                            globalReviews.forEach(item => { if (item && item.id) map.set(item.id, item); });
-                            Object.values(rData).forEach(item => { if (item && item.id) map.set(item.id, item); });
-                            globalReviews = Array.from(map.values()).sort((a, b) => (b.id || '').localeCompare(a.id || ''));
-                            localStorage.setItem('kendal_wisata_reviews_v2', JSON.stringify(globalReviews));
-                        }
-                    }
-
-                    if (resSettings.ok) {
-                        const sData = await resSettings.json();
-                        if (sData && typeof sData.customQrImage === 'string') {
-                            customPublicQrImage = sData.customQrImage;
-                            localStorage.setItem('kendal_custom_qr_image_v1', customPublicQrImage);
-                            updateAdminQrPreviewUI();
-                        }
-                    }
-                } catch (e) {}
-            }
 
             updateMyTicketsBadge();
             renderDestinationsGrid();
@@ -1612,7 +1535,7 @@
             }
 
             if (notify) {
-                showToast('Data kuota, pesanan, dan ulasan berhasil disinkronkan!');
+                showToast('Data kuota, pesanan, dan ulasan dimuat dari penyimpanan lokal.');
             }
         }
 
@@ -2269,16 +2192,6 @@
                 localStorage.setItem('myLocalBookingCodes', JSON.stringify(myLocalCodes));
             } catch (e) {}
 
-            const fbUrl = getFirebaseBaseUrl();
-            if (fbUrl) {
-                try {
-                    await fetch(`${fbUrl}/bookings/${code}.json`, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(ticketObj)
-                    });
-                } catch (e) {}
-            }
 
             updateMyTicketsBadge();
             renderDestinationsGrid();
@@ -2603,16 +2516,6 @@
                 localStorage.setItem('kendal_wisata_reviews_v2', JSON.stringify(globalReviews));
             } catch (e) {}
 
-            const fbUrl = getFirebaseBaseUrl();
-            if (fbUrl) {
-                try {
-                    await fetch(`${fbUrl}/reviews/${reviewObj.id}.json`, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(reviewObj)
-                    });
-                } catch (e) {}
-            }
 
             const postReplyBox = document.getElementById('review-post-submit-reply');
             if (postReplyBox) {
@@ -2776,8 +2679,6 @@
 
         function openAdminDashboard(tabName = 'destinations') {
             if (!isAdminLoggedIn) return;
-            const cfgInput = document.getElementById('cfg-firebase-url');
-            if (cfgInput) cfgInput.value = getFirebaseBaseUrl();
             updateAdminQrPreviewUI();
             renderAdminDestinationsList();
             renderAdminTicketsList();
@@ -2903,16 +2804,6 @@
                 localStorage.setItem('kendal_destinations_v2', JSON.stringify(destinationsData));
             } catch (e) {}
 
-            const fbUrl = getFirebaseBaseUrl();
-            if (fbUrl) {
-                try {
-                    await fetch(`${fbUrl}/destinations/${id}.json`, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(d)
-                    });
-                } catch (e) {}
-            }
 
             cancelAdminEdit();
             populateDestinationSelects();
@@ -2962,16 +2853,6 @@
                 localStorage.setItem('kendal_destinations_v2', JSON.stringify(destinationsData));
             } catch (e) {}
 
-            const fbUrl = getFirebaseBaseUrl();
-            if (fbUrl) {
-                try {
-                    await fetch(`${fbUrl}/destinations/${slugId}.json`, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(newObj)
-                    });
-                } catch (e) {}
-            }
 
             event.target.reset();
             toggleAdminCreateForm();
@@ -2992,12 +2873,6 @@
                     try {
                         localStorage.setItem('kendal_destinations_v2', JSON.stringify(destinationsData));
                     } catch (e) {}
-                    const fbUrl = getFirebaseBaseUrl();
-                    if (fbUrl) {
-                        try {
-                            await fetch(`${fbUrl}/destinations/${id}.json`, { method: 'DELETE' });
-                        } catch (e) {}
-                    }
                     populateDestinationSelects();
                     renderDestinationsGrid();
                     renderAdminDestinationsList();
@@ -3073,12 +2948,6 @@
                         localStorage.setItem('kendal_global_bookings_v2', JSON.stringify(globalBookings));
                     } catch (e) {}
 
-                    const fbUrl = getFirebaseBaseUrl();
-                    if (fbUrl) {
-                        try {
-                            await fetch(`${fbUrl}/bookings/${code}.json`, { method: 'DELETE' });
-                        } catch (e) {}
-                    }
 
                     updateMyTicketsBadge();
                     renderDestinationsGrid();
@@ -3104,12 +2973,6 @@
                         localStorage.setItem('kendal_global_bookings_v2', JSON.stringify([]));
                     } catch (e) {}
 
-                    const fbUrl = getFirebaseBaseUrl();
-                    if (fbUrl) {
-                        try {
-                            await fetch(`${fbUrl}/bookings.json`, { method: 'DELETE' });
-                        } catch (e) {}
-                    }
 
                     updateMyTicketsBadge();
                     renderDestinationsGrid();
@@ -3121,34 +2984,7 @@
             );
         }
 
-        function saveCloudConfig() {
-            const urlVal = (document.getElementById('cfg-firebase-url')?.value || DEFAULT_FIREBASE_URL).trim();
-            localStorage.setItem('kendal_firebase_url_v1', urlVal);
-            showToast('URL Firebase berhasil disimpan!');
-            syncAllPublicDataFromFirebase(true);
-        }
 
-        async function publishAllPublicData() {
-            const fbUrl = getFirebaseBaseUrl();
-            if (!fbUrl) return;
-            try {
-                await Promise.all([
-                    fetch(`${fbUrl}/destinations.json`, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(destinationsData)
-                    }),
-                    fetch(`${fbUrl}/settings.json`, {
-                        method: 'PATCH',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ customQrImage: customPublicQrImage })
-                    })
-                ]);
-                showToast('Seluruh data destinasi & QRIS berhasil disinkronkan ke Firebase!');
-            } catch (e) {
-                showToast('Gagal menghubungi server Firebase.');
-            }
-        }
 
         function loadCustomQrSetting() {
             customPublicQrImage = localStorage.getItem('kendal_custom_qr_image_v1') || '';
@@ -3167,22 +3003,12 @@
             renderPaymentDetailBox();
         }
 
-        async function saveCustomQrToStorageAndCloud(qrDataStr) {
+        async function saveCustomQrToStorage(qrDataStr) {
             customPublicQrImage = qrDataStr;
             try {
                 localStorage.setItem('kendal_custom_qr_image_v1', customPublicQrImage);
             } catch (e) {}
 
-            const fbUrl = getFirebaseBaseUrl();
-            if (fbUrl) {
-                try {
-                    await fetch(`${fbUrl}/settings.json`, {
-                        method: 'PATCH',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ customQrImage: customPublicQrImage })
-                    });
-                } catch (e) {}
-            }
             updateAdminQrPreviewUI();
         }
 
@@ -3201,7 +3027,7 @@
                     const ctx = c.getContext('2d');
                     ctx.drawImage(img, 0, 0, c.width, c.height);
                     const compressed = c.toDataURL('image/png');
-                    await saveCustomQrToStorageAndCloud(compressed);
+                    await saveCustomQrToStorage(compressed);
                     showToast('Gambar QRIS berhasil diunggah & dipublikasikan!');
                 };
                 img.src = e.target.result;
@@ -3215,7 +3041,7 @@
                 showToast('Masukkan link URL gambar QRIS terlebih dahulu.');
                 return;
             }
-            await saveCustomQrToStorageAndCloud(urlVal);
+            await saveCustomQrToStorage(urlVal);
             showToast('Link gambar QRIS berhasil disimpan & dipublikasikan!');
         }
 
@@ -3224,7 +3050,7 @@
             const urlIn = document.getElementById('admin-qr-url-input');
             if (fileIn) fileIn.value = '';
             if (urlIn) urlIn.value = '';
-            await saveCustomQrToStorageAndCloud('');
+            await saveCustomQrToStorage('');
             showToast('QR E-Tiket dikembalikan ke QR Otomatis Default.');
         }
 
@@ -3267,7 +3093,7 @@
             renderPaymentDetailBox();
 
             await loadDestinationsData();
-            await syncAllPublicDataFromFirebase(false);
+            await refreshLocalPublicData(false);
         });
     </script>
 </body>
